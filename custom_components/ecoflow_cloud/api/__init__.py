@@ -88,7 +88,9 @@ class EcoflowApiClient(ABC):
         self.devices.pop(device.device_data.sn, None)
 
     def _accept_mqqt_certification(self, resp_json: dict):
-        _LOGGER.info(f"Received MQTT credentials: {resp_json}")
+        # Do not log resp_json: it contains data.certificatePassword (the live
+        # MQTT broker password). The username is logged below on success.
+        _LOGGER.debug("Received MQTT certification response")
         try:
             mqtt_url = resp_json["data"]["url"]
             mqtt_port = int(resp_json["data"]["port"])
